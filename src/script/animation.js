@@ -147,14 +147,5 @@ if (progressBar) {
     );
 }
 
-const contactForm = document.querySelector("#contactForm");
-const contactStatus = document.querySelector("#contactStatus");
-contactForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (contactStatus) {
-        contactStatus.textContent =
-            "This demo form is not connected to a mail service yet.";
-    }
-});
-
 window.addEventListener("load", () => ScrollTrigger.refresh());
+

@@ -7,34 +7,91 @@
             Just contact us and that's it.
         </h2>
 
-        <form id="contactForm" class="space-y-5 max-w-2xl">
+        <form
+            id="contactForm"
+            class="space-y-5 max-w-2xl"
+            action="/api/contact"
+            method="POST"
+        >
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                     <label for="name" class="block text-xs font-semibold mb-2">
-                        Your Name</label>
-                    <input type="text" id="name" required placeholder="Silava"
-                        class="w-full bg-slate-100/70 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700/70 rounded-xl px-4 py-3 text-sm">
+                        Your Name
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        placeholder="Silava"
+                        class="w-full bg-slate-100/70 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700/70 rounded-xl px-4 py-3 text-sm"
+                    />
                 </div>
 
                 <div>
                     <label for="email" class="block text-xs font-semibold mb-2">
-                        Email Address</label>
-                    <input type="email" id="email" required placeholder="silava@company.com"
-                        class="w-full bg-slate-100/70 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700/70 rounded-xl px-4 py-3 text-sm">
+                        Email Address
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="silava@company.com"
+                        class="w-full bg-slate-100/70 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700/70 rounded-xl px-4 py-3 text-sm"
+                    />
                 </div>
             </div>
 
             <div>
                 <label for="message" class="block text-xs font-semibold mb-2">
-                    Message us</label>
-                <textarea id="message" rows="4" required placeholder="Message"
-                    class="w-full bg-slate-100/70 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700/70 rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+                    Message us
+                </label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Message"
+                    class="w-full bg-slate-100/70 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700/70 rounded-xl px-4 py-3 text-sm resize-none"
+                ></textarea>
             </div>
 
-            <button type="submit"
-                class="w-full py-3.5 rounded-xl bg-cyan-500 text-white font-bold text-sm cursor-pointer">
-                Send Message.</button>
-            <p id="contactStatus" class="text-sm text-slate-600 dark:text-slate-300" role="status" aria-live="polite"></p>
+            <div class="honeypot" aria-hidden="true">
+                <label for="website">Leave this field empty</label>
+                <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                />
+            </div>
+
+            <button
+                type="submit"
+                class="w-full py-3.5 rounded-xl bg-cyan-500 text-white font-bold text-sm cursor-pointer"
+            >
+                Send Message.
+            </button>
+            
+            <p
+                id="contactStatus"
+                class="text-sm text-slate-600 dark:text-slate-300"
+                role="status"
+                aria-live="polite"
+            ></p>
         </form>
     </div>
 </section>
+
+<style>
+    .honeypot {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+</style>
