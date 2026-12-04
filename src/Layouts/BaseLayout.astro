@@ -2,6 +2,8 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
+
+const { backgroundClass = "bg-blue-500 dark:bg-black" } = Astro.props;
 ---
 
 <html lang="en" class="dark scroll-smooth">
@@ -13,7 +15,7 @@ import "../styles/global.css";
         <meta name="generator" content={Astro.generator} />
         <title>Mycca Silava</title>
     </head>
-    <body class="bg-blue-500 dark:bg-black text-slate-900 dark:text-slate-800 transition-colors duration-500 min-h-screen relative overflow-x-hidden">
+    <body class={`${backgroundClass} text-slate-900 dark:text-slate-800 transition-colors duration-500 min-h-screen relative overflow-x-hidden`}>
         <div
             id="progressBar"
             class="fixed top-0 left-0 z-50 h-1 w-full origin-left bg-red-500"
